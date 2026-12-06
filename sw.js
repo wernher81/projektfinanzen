@@ -1,5 +1,5 @@
-const CACHE='projektfinanzen-v0.4.3';
-const ASSETS=['./','./index.html','./app.js','./manifest.json'];
+const CACHE='projektfinanzen-v0.4.5';
+const ASSETS=['./','./index.html','./app.js','./import.js','./manifest.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')e.waitUntil(self.skipWaiting());});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('projektfinanzen-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
