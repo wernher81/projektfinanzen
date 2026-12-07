@@ -30,3 +30,5 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 0.6.2: Datenbestand prüfen (nur lesend), CSV/XLSX-Sicherheitskopie vor Import, atomare Speicherung von Kopie und Import, zusätzliche Split-Konsistenzprüfung.
 
 0.6.3: Darstellung unter Mehr: Hell, Dunkel, Automatisch. Lokale Einstellung, unabhängig von Buchungsdaten.
+
+0.6.4: Entwicklermitteilungen und Feedback. messages.json im GitHub-Repository bearbeiten und committen. Neue Nachricht mit neuer eindeutiger id, date (JJJJ-MM-TT), type, title, text ergänzen. feedbackEmail mit gewünschter öffentlicher Empfängeradresse befüllen. Keine privaten Daten in dieser öffentlichen Datei ablegen. Nachrichtenabruf beim Start, bei Rückkehr und manuell; kein Push. Feedback öffnet E-Mail-Entwurf, kein automatischer Versand.
