@@ -26,7 +26,7 @@ $('pickcat').onchange=()=>{if($('pickcat').value)$('cat').value=$('pickcat').val
 function allowedParent(id,parent){return !parent||s.projects.some(p=>p.id===parent)&&!within(parent,id)}
 function editProject(id){
  const p=s.projects.find(x=>x.id===id);if(!p)return;
- const d=document.createElement('dialog');d.style.cssText='width:90%;max-width:480px;box-sizing:border-box;border:0;border-radius:14px;padding:18px;color:#183c36';
+ const d=document.createElement('dialog');d.style.cssText='width:90%;max-width:480px;box-sizing:border-box;border:0;border-radius:14px;padding:18px;color:var(--ink)';
  const f=document.createElement('form'),h=document.createElement('h2');h.textContent='Projekt bearbeiten';
  const nl=document.createElement('label'),n=document.createElement('input');nl.textContent='Projektname';n.value=p.name;n.required=true;nl.append(n);
  const pl=document.createElement('label'),sel=document.createElement('select');pl.textContent='Übergeordnetes Projekt';sel.add(new Option('Keines (Hauptprojekt)',''));
@@ -114,7 +114,7 @@ function budgetView(p){
  const [a,e]=totals(s.entries.filter(x=>within(x.project,p.id)&&(!prefix||x.date.startsWith(prefix))));const net=a-e,ratio=net/limit;
  box.append(el('div',money(net)+' / '+money(limit),'budget-numbers'));
  const bar=el('progress');bar.max=limit;bar.value=Math.max(0,Math.min(net,limit));bar.style.accentColor=ratio>1?'#b63838':ratio>=.8?'#d49b16':'#16804a';box.append(bar);
- const status=el('small',(net>limit?money(net-limit)+' überschritten':money(limit-net)+' verfügbar')+' · '+Math.round(ratio*100)+' %');status.style.color=ratio>1?'#b63838':ratio>=.8?'#946500':'#16804a';box.append(status);if(b.period==='month'&&b.repeat==='year'){const annual=budgetLimit(p,'year');const [ya,ye]=totals(s.entries.filter(x=>within(x.project,p.id)&&x.date.startsWith(date.slice(0,4))));if(annual!==null)box.append(el('small','Jahr '+date.slice(0,4)+' · '+money(ya-ye)+' / '+money(annual)));}return box;
+ const status=el('small',(net>limit?money(net-limit)+' überschritten':money(limit-net)+' verfügbar')+' · '+Math.round(ratio*100)+' %');status.style.color=ratio>1?'var(--budget-bad)':ratio>=.8?'var(--budget-warn)':'var(--budget-ok)';box.append(status);if(b.period==='month'&&b.repeat==='year'){const annual=budgetLimit(p,'year');const [ya,ye]=totals(s.entries.filter(x=>within(x.project,p.id)&&x.date.startsWith(date.slice(0,4))));if(annual!==null)box.append(el('small','Jahr '+date.slice(0,4)+' · '+money(ya-ye)+' / '+money(annual)));}return box;
 }
 function editBudget(p){
  const d=el('dialog'),f=el('form');d.className='budget-dialog';f.append(el('h2','Projektbudget'),el('p',path(p.id)));
