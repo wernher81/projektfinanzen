@@ -1,4 +1,4 @@
-ProjektFinanzen 0.5.4
+ProjektFinanzen 0.5.7
 Alle fünf Dateien im bisherigen GitHub-Pages-Verzeichnis ersetzen. Vorher JSON-Backup exportieren. IndexedDB bleibt unverändert. Beim erstmaligen Wechsel von 0.3.1/0.3.2 kann es nötig sein, alle App-Fenster zu schließen, online erneut zu öffnen und nochmals neu zu starten, weil alte Versionen keinen Update-Dialog besitzen. Danach prüft die App beim Öffnen, bei Rückkehr in den Vordergrund und regelmäßig im Vordergrund auf Updates. Neue Versionen warten auf Bestätigung oder bis alle alten Fenster geschlossen sind. Vor Bestätigung Eingaben speichern. Offline-Test und Backup-Wiederherstellung auf iOS noch erforderlich.
 
 Neu: Buchungssortierung, Gruppierung, kompakte Aktionen und Projektdetails.
@@ -20,3 +20,5 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 0.5.3: Optionale Projektbudgets, eigene oder automatische Summe, Kalenderperioden, Budgetanzeige und Backup.
 
 0.5.4: Verzweigungssymbol statt Split-Zusatz; antippbare Übersicht aller Teilbuchungen.
+
+0.5.7: OCR-Vorschau, Originalbeleg, PDF-Text und Bild-OCR. Bibliotheken werden bei Bedarf vom CDN geladen; Offline-OCR nicht garantiert. Rechnungsnummer nur Vorschau.
