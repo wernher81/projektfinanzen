@@ -17,4 +17,4 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 
 0.4.9: Rechtsbündige Buchungsbeträge, feste Beleg- und Menüspalten.
 
-0.5.0: Optionale Projektbudgets, eigene oder automatische Summe, Kalenderperioden, Budgetanzeige und Backup.
+0.5.1: Optionale Projektbudgets, eigene oder automatische Summe, Kalenderperioden, Budgetanzeige und Backup.
