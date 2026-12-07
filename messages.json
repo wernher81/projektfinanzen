@@ -14,6 +14,13 @@
       "type": "Update",
       "title": "Version 0.6.5 – Installationsassistent",
       "text": "Neue Nutzer erhalten eine Anleitung zur Installation. Bestehende Projekte und Buchungen bleiben unverändert."
+    },
+    {
+      "id": "guide-066",
+      "date": "2026-12-07",
+      "type": "Update",
+      "title": "Version 0.6.6 – Kurzanleitung",
+      "text": "Die Kurzanleitung ist jetzt direkt in der App unter Mehr → Hilfe verfügbar."
     }
   ]
 }
