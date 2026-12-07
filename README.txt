@@ -16,3 +16,5 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 0.4.8: Mehrere Belege je Buchung; alte Einzelbelege bleiben lesbar.
 
 0.4.9: Rechtsbündige Buchungsbeträge, feste Beleg- und Menüspalten.
+
+0.5.0: Optionale Projektbudgets, eigene oder automatische Summe, Kalenderperioden, Budgetanzeige und Backup.
