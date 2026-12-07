@@ -1,4 +1,4 @@
-const CACHE='projektfinanzen-v0.5.1';
+const CACHE='projektfinanzen-v0.5.2';
 const ASSETS=['./','./index.html','./app.js','./import.js','./manifest.json'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'}))))));
 self.addEventListener('message',e=>{if(e.data?.type==='SKIP_WAITING')e.waitUntil(self.skipWaiting());});
