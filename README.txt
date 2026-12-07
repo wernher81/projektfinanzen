@@ -1,4 +1,4 @@
-ProjektFinanzen 0.4.5
+ProjektFinanzen 0.4.7
 Alle fünf Dateien im bisherigen GitHub-Pages-Verzeichnis ersetzen. Vorher JSON-Backup exportieren. IndexedDB bleibt unverändert. Beim erstmaligen Wechsel von 0.3.1/0.3.2 kann es nötig sein, alle App-Fenster zu schließen, online erneut zu öffnen und nochmals neu zu starten, weil alte Versionen keinen Update-Dialog besitzen. Danach prüft die App beim Öffnen, bei Rückkehr in den Vordergrund und regelmäßig im Vordergrund auf Updates. Neue Versionen warten auf Bestätigung oder bis alle alten Fenster geschlossen sind. Vor Bestätigung Eingaben speichern. Offline-Test und Backup-Wiederherstellung auf iOS noch erforderlich.
 
 Neu: Buchungssortierung, Gruppierung, kompakte Aktionen und Projektdetails.
