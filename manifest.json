@@ -1,1 +1,1 @@
-{"name":"ProjektFinanzen","short_name":"Finanzen","start_url":"./","display":"standalone","background_color":"#f4f6f5","theme_color":"#183c36","icons":[{"src":"projektfinanzen-icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"ProjektFinanzen","short_name":"Finanzen","start_url":"./","display":"standalone","background_color":"#f4f6f5","theme_color":"#183c36","icons":[{"src":"ProjektFinanzen_LIVE_180.png","sizes":"180x180","type":"image/png"},{"src":"ProjektFinanzen_LIVE_512.png","sizes":"512x512","type":"image/png"}]}
