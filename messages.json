@@ -21,6 +21,27 @@
       "type": "Update",
       "title": "Version 0.6.6 – Kurzanleitung",
       "text": "Die Kurzanleitung ist jetzt direkt in der App unter Mehr → Hilfe verfügbar."
+    },
+    {
+      "id": "update-0650",
+      "date": "2026-12-08",
+      "type": "Update",
+      "title": "Version 0.6.50 – Kompakte Buchungen",
+      "text": "Erstellungsdetails sind im Buchungsmenü abrufbar. Neues App-Logo und-Icon."
+    },
+    {
+      "id": "update-0651",
+      "date": "2026-12-08",
+      "type": "Update",
+      "title": "Version 0.6.51 – Bedienung und Backup",
+      "text": "Erstellungsdetails durch Tippen außerhalb schließen. Nachrichten mit Lesestatus. Backup-Bestätigung direkt nach dem Export; aktuelle Sicherungen vermeiden zusätzliche Update-Rückfragen."
+    },
+    {
+      "id": "update-0653",
+      "date": "2026-12-08",
+      "type": "Update",
+      "title": "Version 0.6.53 – Backup-Erinnerung",
+      "text": "Backup-Erinnerungen werden nach dem Fortfahren ohne Sicherung für 24 Stunden zurückgestellt."
     }
   ]
 }

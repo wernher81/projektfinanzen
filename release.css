@@ -1,0 +1,389 @@
+h1:has(.pf-brand-icon) { gap: 5px }
+h1 .pf-brand-icon { background: #18271b; border-radius: 7px; color: #92f51a }
+h1 .pf-brand-word {
+  background: #18271b;
+  color: #92f51a;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+h1 .pf-brand-word strong { color: inherit }
+h1 .pf-brand-word strong { border: 0; text-decoration: none; }
+h1 .pf-test-badge {
+  font-size: .55em;
+  color: var(--ink);
+  background: var(--soft);
+  border: 1px solid var(--accent);
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+#new .booking-actions { position: static }
+#booking input, #booking select { min-width: 0; max-width: 100%; box-sizing: border-box }
+#dashboard .tree-card .tree-head .tree-project span { overflow-wrap: break-word }
+#dashboard .tree-head { flex-wrap: wrap }
+#dashboard .tree-card .tree-head .tree-project { flex-basis: 130px }
+#moreHome footer {
+  border-top: 1px solid var(--line);
+  padding: 1rem .5rem;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.5;
+}
+#moreHome footer p { margin: .5em 0 }
+.install-platforms { display: flex; flex-wrap: wrap; gap: .5rem }
+.install-platforms button { flex: 1 1 auto; margin: 0 }
+.install-platforms button[aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-weight: 700;
+}
+#installSteps { list-style: none; padding: 0; display: grid; gap: .65rem }
+#installSteps li {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  align-items: start;
+  gap: .65em;
+  padding: .65em;
+  background: var(--soft);
+  border-radius: .7em;
+}
+#installSteps svg { width: 1.45em; height: 1.45em; margin: .1em auto; color: var(--accent) }
+#installSteps strong { display: block }
+@media (max-width: 390px) {
+  #new .booking-grid { grid-template-columns: minmax(0, 1fr) }
+  #new .booking-extras { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  #booking .split-row { grid-template-columns: minmax(0, 1fr) }
+  #dashboard .tree-line[data-depth="0"] .tree-project > span:first-child { font-size: calc(18px * var(--font-scale, 1)) }
+}
+@media (max-width: 440px) {
+  :root[data-font=xl] #new .booking-grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 350px) {
+  h1:has(.pf-brand-icon) { flex-wrap: wrap }
+  #new .booking-actions { grid-template-columns: 1fr }
+  #new .booking-actions button { white-space: normal }
+}
+
+body:has(#welcome:not([hidden])) {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+body:has(#welcome:not([hidden])) > h1 {
+  justify-content: center;
+  margin-bottom: 0;
+  zoom: 1.06;
+}
+body:has(#welcome:not([hidden])) > nav { display: none }
+#welcome.page:not([hidden]) {
+  max-width: 470px;
+  margin: clamp(14px, 4vh, 30px) auto 0;
+}
+.welcome-intro { text-align: center; margin-bottom: clamp(12px, 3vh, 22px) }
+.welcome-intro p:first-child {
+  font-size: calc(22px * var(--font-scale, 1));
+  font-weight: 700;
+  line-height: 1.24;
+  margin: 0;
+}
+.welcome-intro p:last-child {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 9px 0 0;
+}
+.welcome-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.welcome-features li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 9px 10px;
+}
+.welcome-features li + li { border-top: 1px solid var(--line) }
+.welcome-symbol {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.welcome-symbol svg { width: 19px; height: 19px }
+.welcome-features p {
+  color: var(--muted);
+  margin: 2px 0 0;
+  line-height: 1.32;
+  font-size: .92em;
+}
+.welcome-actions { display: grid; gap: 6px; margin-top: 12px }
+.welcome-actions button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.welcome-actions #welcomeStart {
+  font-weight: 700;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.welcome-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+#welcome footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: .8em;
+  margin-top: 10px;
+}
+.welcome-features strong {
+  display: block;
+  font-size: calc(16px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+@media (max-height: 640px) {
+  body:has(#welcome:not([hidden])) {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  #welcome.page:not([hidden]) { margin-top: 12px }
+  .welcome-intro { margin-bottom: 12px }
+  .welcome-intro p:first-child { font-size: calc(19px * var(--font-scale, 1)) }
+  .welcome-intro p:last-child { margin-top: 6px }
+  .welcome-features li { padding-block: 7px }
+  .welcome-features p { font-size: .82em }
+  .welcome-actions { margin-top: 8px }
+  #welcome footer { margin-top: 7px }
+}
+
+@media (min-height: 700px) {
+  body:has(#welcome:not([hidden])) > h1 { zoom: 1.1 }
+  #welcome.page:not([hidden]) { margin-top: clamp(36px, 5vh, 52px) }
+  .welcome-intro { margin-bottom: 28px }
+  .welcome-actions { margin-top: 20px; gap: 10px }
+  #welcome footer { margin-top: 16px }
+}
+
+#demoBanner {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 5px 8px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(13px * var(--font-scale, 1));
+}
+#demoBanner strong { font-size: inherit }
+#demoBanner > div { display: flex; flex-wrap: wrap; gap: 6px }
+#demoBanner button { width: auto; margin: 0; min-height: 40px; padding: 5px 8px; font-size: inherit }
+.welcome-actions:has(#welcomeDemo:not([hidden])) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+}
+.welcome-actions:has(#welcomeDemo:not([hidden])) .welcome-links { grid-column: 1 / -1 }
+.welcome-actions #welcomeDemo { font-size: .9em; line-height: 1.15; padding: 5px 8px }
+
+/* WebKit includes the invisible category select's native contents in page overflow. */
+#booking .category-picker { overflow: hidden }
+#booking .category-picker:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Unified transparent action controls; retain semantic danger/cancel styles. */
+:root[data-palette] #new .booking-extras>div>label,
+:root[data-palette] #new .booking-extras #splitToggle {
+  background: transparent !important;
+  color: var(--accent) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+:root[data-palette] #new .booking-extras label:has(#recActive:checked),
+:root[data-palette] #new .booking-extras #splitPanel:has(#splitRows:not([hidden])) #splitToggle {
+  border-color: var(--accent) !important;
+  outline: none;
+}
+:root[data-palette] #new .booking-extras label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+:root[data-palette] #new .booking-extras label:has(input:disabled),
+:root[data-palette] button:disabled {
+  color: var(--muted) !important;
+  opacity: .65;
+}
+:root[data-palette] nav button {
+  background: transparent !important;
+}
+:root[data-palette] nav button:not(.active) {
+  color: var(--accent);
+  box-shadow: none;
+}
+:root[data-palette] button:is(.action-menu-trigger,.tree-menu,.tree-toggle,.split-branch),
+:root[data-palette] .entry-receipt-slot button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Shared spacing scale; preserve existing compact controls and hidden states. */
+:root {
+  --pf-space-xs: 8px;
+  --pf-space-sm: 12px;
+  --pf-space-md: 16px;
+  --pf-space-lg: 24px;
+}
+.page h2, dialog h2, .settings-card h2 {
+  margin-block: 0 var(--pf-space-sm);
+}
+.page h3, dialog h3 { margin-block: var(--pf-space-md) var(--pf-space-sm); }
+.page label:has(> input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden])),
+.page label:has(> select), .page label:has(> textarea),
+dialog label:has(> input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden])),
+dialog label:has(> select), dialog label:has(> textarea) {
+  display: block;
+  margin-block: 0 var(--pf-space-md);
+}
+.page label > :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden])),
+dialog label > :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden])) {
+  margin-block: var(--pf-space-xs) 0;
+}
+.page :is(.booking-grid,.filter-grid,.filter-actions,.booking-actions),
+dialog .pf-dialog-actions { gap: var(--pf-space-xs); }
+.page .settings-card { padding: var(--pf-space-sm); margin-block: var(--pf-space-md); }
+#new .booking-extras { gap: var(--pf-space-xs); }
+#new .booking-extras > div { display: contents; }
+#new .booking-extras #splitToggle { grid-column: 1; grid-row: 1; }
+#new .booking-extras label:has(#recActive) { grid-column: 2; grid-row: 1; }
+#new .booking-extras label:has(#ocrFile) { grid-column: 3; grid-row: 1; }
+#new .booking-extras label:has(#receipt) { grid-column: 4; grid-row: 1; }
+#new .booking-extras :is(#splitRows,#recFields):not([hidden]) {
+  grid-column: 1 / -1;
+  padding-top: var(--pf-space-sm);
+  border-top: 1px solid var(--line);
+  margin-top: var(--pf-space-xs);
+}
+#new .booking-extras #splitRows:not([hidden]) { grid-row: 2; }
+#new .booking-extras #recFields:not([hidden]) { grid-row: 3; }
+#new .booking-extras #recFields:not([hidden])::before {
+  content: "Serienbuchung";
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: var(--pf-space-sm);
+}
+#new .booking-extras :is(#ocrStatus,#receiptstatus):not(:empty) { grid-column: 1 / -1; overflow-wrap: anywhere; }
+#new .booking-extras :is(#ocrStatus,#receiptstatus):empty { display: none; }
+#new .booking-extras #removeReceipt:not([hidden]) { grid-column: 1 / -1; }
+#new .booking-actions { margin-top: var(--pf-space-md); }
+#new .booking-extras label:has(#recActive:checked):not(:focus-within) { outline: none; }
+@media (max-width: 390px) {
+  #new .booking-extras label:has(#ocrFile) { grid-column: 1; grid-row: 2; }
+  #new .booking-extras label:has(#receipt) { grid-column: 2; grid-row: 2; }
+  #new .booking-extras #splitRows:not([hidden]) { grid-row: 3; }
+  #new .booking-extras #recFields:not([hidden]) { grid-row: 4; }
+}
+
+/* Brand: contrast-aware wordmark, no separate background. */
+h1 .pf-brand-icon,h1 .pf-brand-word{background:transparent;color:var(--pf-brand-ink);padding:0} h1 .pf-brand-word strong{color:var(--pf-brand-fin)} :root[data-theme=dark] h1 .pf-brand-word strong{color:#92f51a} h1 .pf-brand-icon{color:#92f51a} :root[data-palette] button:is(.action-menu-trigger,.tree-menu,.tree-toggle,.split-branch) svg,:root[data-palette] .entry-receipt-slot button svg{fill:none;stroke:currentColor;stroke-width:1.6}
+
+/* More: grouped navigation and quick access */
+#moreMenu{display:grid;gap:12px}
+#moreMenu .moreQuickHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#moreMenu .moreQuickHead h3{margin:0;font-size:1em}
+#moreMenu .moreQuickHead button{width:auto;min-height:44px;padding:6px 12px;margin:0;font-size:.85em}
+#moreMenu .moreTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#moreMenu .moreTiles button{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:76px;margin:0;white-space:normal;overflow-wrap:anywhere;font-size:.9em}
+#moreMenu svg{width:22px;height:22px;flex:none}
+#moreMenu .moreGroup{border:1px solid var(--line);border-radius:12px;padding:0 10px;min-width:0}
+#moreMenu .moreGroup[open]{border-color:var(--accent)}
+#moreMenu .moreGroup summary{display:flex;align-items:center;gap:8px;min-height:54px;cursor:pointer;list-style:none;font-weight:600;flex-wrap:wrap}
+#moreMenu .moreGroup summary::-webkit-details-marker{display:none}
+#moreMenu .moreGroup summary svg{color:var(--accent)}
+#moreMenu .moreGroup summary small{margin-left:auto;font-weight:400;font-size:.75em}
+#moreMenu .moreGroup summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);margin:0 4px 4px}
+#moreMenu .moreGroup[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+:root[data-palette] #moreMenu .moreGroup button{border:0!important;border-top:1px solid var(--line)!important;border-radius:0;margin:0;padding:8px 2px;color:var(--ink);min-height:48px}
+#moreMenu .moreGroup .moreIcon{display:grid;place-items:center}
+.moreFavDialog{max-width:min(420px,90vw);max-height:85dvh;overflow:auto;box-sizing:border-box}
+.moreFavDialog label{display:flex;align-items:center;gap:10px;min-height:44px}
+.moreFavDialog input[type=checkbox]{width:20px;flex:none;accent-color:var(--accent)}
+.moreFavDialog button{margin:8px 8px 0 0}
+
+/* More groups: only the trailing disclosure arrow. */
+#moreMenu .moreGroup>summary::before{content:none!important;display:none!important}
+#moreMenu .moreGroup>summary{padding:10px 0;box-sizing:border-box}
+
+/* More group previews: full-width function names below the heading. */
+#moreMenu .moreGroup>summary{display:grid;grid-template-columns:22px minmax(0,1fr) 12px;gap:6px 8px;align-items:center;padding:12px 0;min-height:54px}
+#moreMenu .moreGroup>summary .moreGroupPreview{grid-column:1/-1;grid-row:2;margin:0;color:var(--muted);font-size:.75em;font-weight:400;line-height:1.45;overflow-wrap:anywhere}
+#moreMenu .moreGroup>summary::after{grid-column:3;grid-row:1;justify-self:center}
+#moreMenu .moreGroup[open]>summary .moreGroupPreview{display:none}
+#moreMenu .moreGroup{margin:0}
+#moreMenu{gap:10px}
+
+/* Compact More home; larger fonts and expanded groups remain scrollable. */
+#moreHome .moreHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+#moreHome .moreHeadingRow h2{margin:0}
+#moreHome .moreToggleAll{font-size:.75em;min-height:44px;padding:5px 8px;margin:0;white-space:normal}
+#moreMenu{gap:7px}
+#moreMenu .moreQuickHead{margin-bottom:4px}
+#moreMenu .moreQuickHead button{border:0!important;color:var(--accent);min-height:44px;padding:4px 8px}
+#moreMenu .moreTiles{gap:6px}
+#moreMenu .moreTiles button{min-height:54px;padding:5px;gap:3px;font-size:.85em}
+#moreMenu .moreTiles svg{width:19px;height:19px}
+#moreMenu .moreGroup>summary{padding:7px 0;min-height:44px;gap:3px 7px}
+#moreMenu .moreGroup>summary .moreGroupPreview{line-height:1.3}
+#moreHome footer{padding:8px 0;margin:8px 0 0;font-size:.72em;line-height:1.35}
+#moreHome footer p{margin:3px 0}
+
+/* More: paired disclosure controls and prominent motto */
+#moreHome .moreGroupControls{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+:root[data-palette] #moreHome .moreGroupControls button{display:grid;place-items:center;width:44px;min-height:44px;padding:0;margin:0;border:0!important;border-radius:0;color:var(--accent);box-shadow:none}
+:root[data-palette] #moreHome .moreGroupControls button+button{border-left:1px solid var(--line)!important}
+#moreHome .moreGroupControls button[aria-pressed=true]{background:var(--active)!important}
+#moreHome .moreGroupControls svg{width:23px;height:23px}
+#moreHome footer{font-size:.85em;line-height:1.4;padding:9px 0}
+#moreHome footer p:first-child{color:var(--ink);font-weight:500}
+#moreHome footer p:last-child{color:var(--accent);font-weight:600;font-size:1.08em}
+
+/* Compact visual controls; preserve 44px touch height. */
+#moreHome .moreGroupControls{border:0;overflow:visible;border-radius:8px;position:relative}
+:root[data-palette] #moreHome .moreGroupControls button{width:44px;min-height:44px;position:relative;background:transparent!important;isolation:isolate}
+:root[data-palette] #moreHome .moreGroupControls button+button{border:0!important}
+#moreHome .moreGroupControls button::before{content:'';position:absolute;inset:7px 0;border:1px solid var(--line);border-radius:8px 0 0 8px;z-index:-1;pointer-events:none}
+#moreHome .moreGroupControls button+button::before{border-left:0;border-radius:0 8px 8px 0}
+#moreHome .moreGroupControls button[aria-pressed=true]::before{background:var(--active)}
+#moreHome .moreGroupControls svg{width:17px;height:17px}
+:root[data-palette] #moreMenu .moreQuickHead button{position:relative;isolation:isolate;border:0!important;background:transparent!important;min-height:44px;padding:4px 10px;font-size:.72em;box-shadow:none}
+#moreMenu .moreQuickHead button::before{content:'';position:absolute;inset:7px 0;border:1px solid var(--accent);border-radius:8px;pointer-events:none;z-index:-1}
+#moreMenu .moreGroup>summary::after{width:5px;height:5px;border-width:2px}
+
+/* Three booking actions, preserving both receipt workflows. */
+#new .booking-extras{grid-template-columns:repeat(3,minmax(0,1fr))}
+#new .booking-extras #receiptMenuOpen{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;margin:0;padding:8px 2px;font-size:inherit}
+:root[data-palette] #new .booking-extras #receiptMenuOpen{background:transparent!important;color:var(--accent)!important;border:1px solid transparent!important;box-shadow:none!important}
+#new #receiptMenuOpen svg{width:24px;height:24px}
+#new .booking-extras :is(#ocrFile,#receipt)[hidden]{display:none!important}
+#new .booking-extras #splitRows:not([hidden]){grid-row:2}
+#new .booking-extras #recFields:not([hidden]){grid-row:3}
+#receiptChoice .pf-dialog-actions{display:grid;gap:8px}
+
+/* Booking action order: receipt, recurrence, split. */
+#new .booking-extras #receiptMenuOpen{grid-column:1;grid-row:1}
+#new .booking-extras #splitToggle{grid-column:3;grid-row:1}
+
+#privacyCard details{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0} #privacyCard summary{cursor:pointer;font-weight:600} #privacyCard p{line-height:1.5} #welcomePrivacy{white-space:normal;overflow-wrap:anywhere}
