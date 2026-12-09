@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
@@ -36,7 +36,7 @@ function validateCatalog(path, name) {
   assert(/^\d+\.\d+\.\d+$/.test(message.version) && !versions.has(message.version), path + ': fehlende oder doppelte Version');
   versions.add(message.version);
   assert(message.title.includes(message.version), path + ': Titel enthält die Version nicht');
-  if (message.sourceCommit || (name === 'live' && (name !== channel || message.version !== version))) {
+  if (message.sourceCommit || (name === 'live' && message.version !== version)) {
    assert(/^[a-f0-9]{40}$/.test(message.sourceCommit), path + ': historischer Build-Commit fehlt bei ' + message.version);
   }
  }
@@ -52,7 +52,8 @@ function validateCatalog(path, name) {
   }
  }
 }
-validateCatalog(channel === 'live' ? 'messages-live.json' : 'messages.json', channel);
+if(channel==='test'||existsSync(new URL('../_data/versions_test.json',import.meta.url)))validateCatalog('messages.json', 'test');
+validateCatalog('messages-live.json', 'live');
 if (process.argv[2]) {
  const {mkdirSync, writeFileSync} = await import('node:fs');
  const {resolve} = await import('node:path');

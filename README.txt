@@ -105,3 +105,9 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 - ProjektFinanzen und ProjektFinanzen_DEMO behalten ihre Datenbanknamen.
 - Die klassische Datensicherung enthält Finanzdaten und Belege. Einstellungen
   und Lesestatus bleiben im bisherigen Browser- oder PWA-Profil gespeichert.
+
+0.7.4 LIVE
+- Erzeugt aus dem geprüften gemeinsamen TEST-Commit 2c4e6c8.
+- Erstinstallation mit Neon, Standardschrift und Systemmodus.
+- Updatesuche nach Start und Wiederverbindung. Offene Eingaben bleiben geschützt.
+- Weitere Freigabeschritte stehen in ENTWICKLUNG-UND-VEROEFFENTLICHUNG.md.
