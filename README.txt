@@ -98,3 +98,10 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 0.7.0 LIVE
 - Übernimmt den Funktionsstand 0.6.81 einschließlich lokalem OCR/PDF und Demomodus.
 - Die vorhandene Datenbank ProjektFinanzen wird unter demselben Namen aktualisiert.
+
+0.7.3 LIVE
+- Schutz für lokale Daten beim Update, lesender Export verfügbarer Sicherungspunkte.
+- Versionsnachrichten und Versionshistorie ausschließlich für LIVE.
+- ProjektFinanzen und ProjektFinanzen_DEMO behalten ihre Datenbanknamen.
+- Die klassische Datensicherung enthält Finanzdaten und Belege. Einstellungen
+  und Lesestatus bleiben im bisherigen Browser- oder PWA-Profil gespeichert.
