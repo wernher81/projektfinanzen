@@ -1,2 +1,3 @@
-const APP_RELEASE = Object.freeze({version:'0.8.0',channel:'live'});
+const APP_RELEASE = Object.freeze({version:'0.8.5',channel:'live'});
+const RELEASE_PROFILE = Object.freeze({"url":"https://wernher81.github.io/projektfinanzen/","suffix":"","cache":"projektfinanzen-v","cacheFamily":"projektfinanzen-v","settingsPrefix":"pf-","theme":"projektfinanzen-theme","iconPrefix":"ProjektFinanzen_LIVE_","authorId":"pfLiveAuthorId","authorName":"pfLiveAuthorName","showMeta":"pfLiveShowMeta","favorites":"pfLiveMoreFavorites","importRetry":"pfImportRetry","version":"0.8.5","database":"ProjektFinanzen","autoUpdate":"pfAutoUpdateCheck","legacyAutoUpdate":null,"messageKey":"projektfinanzen-messages-v1","messageFile":"messages-live.json"});
 const FIRST_RUN_DISPLAY = Object.freeze({palette:'neon',font:'normal',theme:'system'});
