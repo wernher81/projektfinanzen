@@ -8,7 +8,7 @@
       "date": "2026-12-11",
       "type": "Update",
       "title": "Version 0.8.0 – Automatische Sicherungen, Belege und Fristen",
-      "text": "ProjektFinanzen legt lokale Sicherungen an und bietet Wiederherstellungspunkte. Die Buchungserfassung unterstützt Firmen und die direkte Anlage von Projekten. Belege lassen sich verwalten und mit Buchungen verknüpfen. Garantie, Gewährleistung, Pfand und Kaution sind mit Fristen und Erstattungen erfasst. Auswertungen, Filter und Menüs sind kompakter. Ausgewählte Buchungen lassen sich summieren, auswerten, Projekten zuordnen und als CSV exportieren. Alle Finanzdaten bleiben auf deinem Gerät.",
+      "text": "ProjektFinanzen legt lokale Sicherungen an und bietet Wiederherstellungspunkte. Die Buchungserfassung unterstützt Firmen und die direkte Anlage von Projekten. Belege lassen sich verwalten und mit Buchungen verknüpfen. Garantie, Gewährleistung, Pfand und Kaution sind mit Fristen und Erstattungen erfasst. Auswertungen, Filter und Menüs sind kompakter. Ausgewählte Buchungen lassen sich summieren, auswerten, Projekten zuordnen und als CSV exportieren. Alle Finanzdaten bleiben auf deinem Gerät. Die Darstellungs- und Demo-Bedienelemente passen sich auch auf kleinen Bildschirmen an die gewählte Schriftgröße an.",
       "sourceCommit": "ff733fc43234218ac357f5e56854510ca0dca6bc"
     },
     {
