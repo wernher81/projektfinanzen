@@ -28,3 +28,39 @@ Buchungen, Projekte, Unterprojekte, Kategorien, Budgets, Belege, Anhänge, Serie
 ## Prüfnachweis
 
 Mit synthetischen Datensätzen prüfen. Funktionsabgleich, Regressionen, Datenmigration, Backup, Import, Export, OCR, PDF, Demo, Offline, Worker, Darstellung und Performance nachweisen. Altstände, bestehende Daten, persönliche Einstellungen, Lesestatus, leere Bestände und offene Entwürfe einbeziehen. Der Bericht weist Simulationen in Chromium und WebKit, native Edge- und Safari-Tests und Tests einer installierten Homescreen-PWA getrennt aus. Einen reproduzierbaren, datenbankkompatiblen Rollback vorbereiten.
+
+## 0.8.0 TEST
+
+Interne Wiederherstellungspunkte werden standardmäßig bei täglicher Nutzung erstellt. Als Alternativen stehen jede bestätigte Änderung und wöchentliche Nutzung zur Wahl. Die Aufbewahrung beträgt 5, 10 oder 30 Punkte. Der Standard ist 10. Schutz vor einem Import und vor einer Aktualisierung bleibt standardmäßig aktiv. Externe Exporte und bestätigte externe Dateispeicherung werden getrennt geführt. Ein lokaler Schutzpunkt und die ersetzenden Finanzdaten werden in derselben IndexedDB-Transaktion geschrieben. Die bestehende Migration von Schema 1 auf 2 sichert den Originalbestand vor dem Schemawechsel transaktional. 0.8.0 führt kein neues IndexedDB-Schema ein.
+
+Firmen werden optional in Buchungen geführt. Anhänge können auch in der Belegverwaltung ohne finanzielle Buchung abgelegt werden. Fristen sind individuell. Die App berechnet aus Teilrückzahlungen offene Pfand- und Kautionsbeträge und kann transaktional einen verknüpften Ertrag buchen. Kalendereinträge lassen sich als ICS exportieren. Hinweise erscheinen lokal bei App-Nutzung.
+
+## 0.8.1 TEST
+
+Projekte lassen sich direkt im Buchungsentwurf mit Projektfarbe und frei wählbarem Elternprojekt anlegen. Entwurf, Anhänge und bisherige Auswahl bleiben beim Abbruch erhalten. Dialogtitel erhalten den Anfangsfokus. Budgetlogik und bestehende Budgetwerte bleiben erhalten. Garantie, Gewährleistung, Pfand und Kaution werden vor dem Speichern nur im Buchungsentwurf geführt und gemeinsam mit der Buchung in der vorhandenen Belegstruktur gespeichert. Die Beträge der Buchung und Rückerstattungslogik bleiben unberührt. Für das Plattform-Maskable-Icon erhält die vorhandene Grafik einen gleichfarbigen Sicherheitsabstand.
+
+## 0.9.0 – freigegebene OCR-Weiterentwicklung
+
+Vorgesehen sind Beleg-Randerkennung, Perspektivkorrektur, Kontrast- und Schärfeoptimierung, Erkennung von Firma, Datum, Gesamtbetrag, Rechnungsnummer, Mehrwertsteuer, Pfand und Kaution. Kategorien und Projekte werden vorgeschlagen. Die Lernfunktion übernimmt lokale Korrekturen. Doppelte Belege werden erkannt. Unsichere Erkennungen werden farblich gekennzeichnet. Die Verarbeitung unterstützt mehrseitige PDF-Rechnungen und mehrere Sprachen. Einzelne Rechnungspositionen und cloudbasierte KI-Erkennung bleiben ausgeschlossen. Die vorhandene OCR bleibt in 0.8.1 aktiv.
+
+## 0.8.2 TEST
+
+Die Bedienung verwendet gemeinsame Regeln für Dialoge, Programmfokus, Funktionsraster und kombinierte Auswahlfelder. Die verbindlichen Entscheidungen stehen in den [Designrichtlinien](DESIGNRICHTLINIEN.md). Pfand und Kaution sowie Garantie und Gewährleistung öffnen jeweils direkt das gemeinsame Formular. Bestehende Datensätze bleiben über die Auswahl im Formular bearbeitbar. Die Datenbank, das Backupformat und die Update-Aktivierung bleiben erhalten.
+
+## 0.8.3 TEST
+
+Die kompakte Designlinie gilt für die Hauptregister, Menülisten und die gemeinsamen Komponenten auf Unterseiten. In Projekten und Buchungen stehen Zeitraum und Projektfilter unmittelbar zur Verfügung. Suchfeld, Mehrfachauswahl und sichtbarer Aktivzähler unterstützen die Buchungsliste. Eingaben und gruppierte Menülisten verwenden die vorhandenen CI-Farben. Berechnungen, Backupformate, Datenbank und automatische Aktualisierung bleiben auf dem Funktionsstand 0.8.2.
+
+## 0.8.4 TEST
+
+Die kompakte CI gilt auch für Auswertungen, Datensicherung, Belegverwaltung und Einstellungen. Zusatzfilter zählen ausschließlich einschränkende Optionen. Auswertungszeitraum und Kennzahl steuern die bestehenden Berechnungen. Sicherungsübersicht und Wiederherstellungsauswahl verwenden die bestehenden lokalen Sicherungspunkte. Die Palette zeigt Muster aus den aktiven Theme-Variablen.
+
+## Späteres Arbeitspaket – ELBA-Bankumsatzanalyse und Abo-Erkennung
+
+Die vereinbarte spätere ELBA-Bankumsatzanalyse soll bereitgestellte Umsatzdaten lokal auswerten. Ziel der Abo-Erkennung sind Vorschläge für wiederkehrende Zahlungen. Nutzerinnen und Nutzer bestätigen die Erkennung und eine etwaige Übernahme vor einer Datenänderung. Anforderungen an Format, Dublettenprüfung, Rundungsregeln, Zuordnung und Vorschlagsqualität werden für dieses Arbeitspaket separat geprüft. 0.8.4 enthält dafür weder Import noch Erkennung. Die OCR-Erweiterung bleibt auf dem eigenen Pfad für 0.9.0.
+
+### 0.8.5 TEST – Kompaktere Ansichten und Buchungsauswahl
+
+Auswertungsgruppen beginnen eingeklappt. Sicherungsstatus, Fälligkeit und Bestand sind getrennt lesbar. Kopfbereich, Dialogaktionen, Kontrollkästchen und Buchungserfassung berücksichtigen kleine Displays und die verfügbaren Schriftgrößen. Der Demomodus behält seine eigenen Daten und Nachrichten.
+
+Die Mehrfachauswahl zeigt Ausgaben, Erträge und Nettokosten centgenau. Aktionen für Auswertung, Projektzuordnung und CSV-Export arbeiten ausschließlich mit der ausgewählten Menge. Die Auswertung kann mehrere Jahre umfassen. Beim Öffnen von „Mehr“ kann die nächste ungelesene Nachricht als gelesen markiert oder auf später verschoben werden. Die bestehende Datensicherungs- und Aktualisierungslogik gilt weiterhin.

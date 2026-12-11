@@ -147,13 +147,36 @@
    render();
   }catch{
    status.textContent='Abruf nicht möglich. Gespeicherte Nachrichten bleiben verfügbar.';
-  }finally{busy=false}
+  }finally{busy=false;showUnreadNotice()}
  }
+ const notice=el('unreadNotice');
+ let noticeId=null,noticeRequested=false;
+ function showUnreadNotice(){
+  if(!noticeRequested||busy||el('settings').hidden||document.querySelector('dialog[open]'))return;
+  noticeRequested=false;
+  const {entries,old}=visibleMessages();
+  const unread=[...entries,...old].find(isUnread);
+  if(!unread)return;
+  noticeId=unread.id;
+  el('unreadNoticeTitle').textContent=unread.title;
+  el('unreadNoticeText').textContent=unread.text;
+  openDialog(notice);
+ }
+ document.addEventListener('pf-more-open',()=>{
+  noticeRequested=true;
+  showUnreadNotice();
+ });
+ el('unreadLater').onclick=()=>notice.close();
+ el('unreadRead').onclick=()=>{
+  if(noticeId)markRead([noticeId]);
+  notice.close();
+ };
+ notice.addEventListener('close',()=>{noticeId=null});
  function open(){
   showPage('messagesPage');
   refresh();
  }
- function feedback(){el('feedbackDialog').showModal()}
+ function feedback(){openDialog(el('feedbackDialog'))}
  el('openMessages').onclick=open;
  el('messagesBack').onclick=()=>showPage('settings');
  el('messagesRefresh').onclick=refresh;

@@ -3,12 +3,22 @@
   "feedbackEmail": "projektfinanzen.app@gmx.at",
   "messages": [
     {
+      "id": "live-0.8.0",
+      "version": "0.8.0",
+      "date": "2026-12-11",
+      "type": "Update",
+      "title": "Version 0.8.0 – Automatische Sicherungen, Belege und Fristen",
+      "text": "ProjektFinanzen legt lokale Sicherungen an und bietet Wiederherstellungspunkte. Die Buchungserfassung unterstützt Firmen und die direkte Anlage von Projekten. Belege lassen sich verwalten und mit Buchungen verknüpfen. Garantie, Gewährleistung, Pfand und Kaution sind mit Fristen und Erstattungen erfasst. Auswertungen, Filter und Menüs sind kompakter. Ausgewählte Buchungen lassen sich summieren, auswerten, Projekten zuordnen und als CSV exportieren. Alle Finanzdaten bleiben auf deinem Gerät.",
+      "sourceCommit": "ff733fc43234218ac357f5e56854510ca0dca6bc"
+    },
+    {
       "id": "live-0.7.4",
       "version": "0.7.4",
       "date": "2026-12-09",
       "type": "Update",
       "title": "Version 0.7.4 – Sicherer Start und Updates",
-      "text": "Bei der ersten Nutzung zeigt ProjektFinanzen die Begrüßungsseite im Neon-Farbkonzept. Die App prüft nach Wiederverbindung erneut auf Updates. Offene Eingaben und laufende Schreibvorgänge blockieren die Aktualisierung. Vorhandene Finanzdaten, Einstellungen und Lesestatus bleiben erhalten."
+      "text": "Bei der ersten Nutzung zeigt ProjektFinanzen die Begrüßungsseite im Neon-Farbkonzept. Die App prüft nach Wiederverbindung erneut auf Updates. Offene Eingaben und laufende Schreibvorgänge blockieren die Aktualisierung. Vorhandene Finanzdaten, Einstellungen und Lesestatus bleiben erhalten.",
+      "sourceCommit": "0dd2e495eb1a8f828fa81da7e29277538f878936"
     },
     {
       "id": "live-0.7.3",

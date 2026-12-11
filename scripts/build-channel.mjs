@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const [channel, directory] = process.argv.slice(2);
+const [channel, directory, requestedVersion] = process.argv.slice(2);
 assert((channel === 'test' || channel === 'live') && directory,
  'Aufruf: node scripts/build-channel.mjs test|live /pfad/zum/neuen-ziel');
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -14,6 +14,8 @@ const read = path => readFileSync(resolve(root, path), 'utf8');
 const profiles = JSON.parse(read('_profiles/channels.json'));
 const {test, live} = profiles;
 const version = read('release.js').match(/version:'(\d+\.\d+\.\d+)',channel:'test'/)?.[1];
+const outputVersion=requestedVersion||version;
+assert(!requestedVersion||(channel==='live'&&/^\d+\.\d+\.\d+$/.test(requestedVersion)), 'Nur LIVE akzeptiert eine explizite Zielversion.');
 assert(version, 'Als Quelle wird der kanonische TEST-Quellstand erwartet.');
 execFileSync(process.execPath, [resolve(root, 'scripts/verify-release.mjs')], {stdio:'inherit'});
 
@@ -37,10 +39,10 @@ const quoted=(s,old,value)=>replace(s,"'"+old+"'","'"+value+"'");
 
 if(channel==='live'){
  const liveAssets = ['manifest.json','projektfinanzen-icon.svg','ProjektFinanzen_LIVE_180.png',
-  'ProjektFinanzen_LIVE_192.png','ProjektFinanzen_LIVE_512.png','ProjektFinanzen_0.3.zip'];
+  'ProjektFinanzen_LIVE_192.png','ProjektFinanzen_LIVE_512.png','ProjektFinanzen_LIVE_maskable.png','ProjektFinanzen_0.3.zip'];
  for(const file of liveAssets)cpSync(resolve(root,'_profiles/live',file),resolve(target,file));
- edit('release.js',s=>replace(s,"channel:'test'","channel:'live'"));
- edit('index.html',s=>replace(replace(replace(s,'<span class="pf-test-badge">TEST</span>',''),test.iconPrefix,live.iconPrefix),test.suffix,live.suffix));
+ edit('release.js',s=>replace(replace(s,"channel:'test'","channel:'live'"),"version:'"+version+"'","version:'"+outputVersion+"'"));
+ edit('index.html',s=>replace(replace(replace(replace(s,'Version '+version+test.suffix+'</footer>','Version '+outputVersion+test.suffix+'</footer>'),'<span class="pf-test-badge">TEST</span>',''),test.iconPrefix,live.iconPrefix),test.suffix,live.suffix));
  edit('theme.js',s=>replace(replace(s,test.theme,live.theme),test.settingsPrefix,live.settingsPrefix));
  for(const name of ['welcome.js','install.js','backup.js']){
   edit(name,s=>{
@@ -50,7 +52,7 @@ if(channel==='live'){
  }
  edit('sw.js',s=>{
   s=replace(s,"startsWith('"+test.cacheFamily+"')","startsWith('"+live.cacheFamily+"')");
-  return replace(replace(s,test.cache,live.cache),test.iconPrefix,live.iconPrefix);
+  return replace(replace(replace(s,test.cache,live.cache),live.cache+version,live.cache+outputVersion),test.iconPrefix,live.iconPrefix);
  });
  edit('app.js',s=>{
   s=replace(s,test.cache,live.cache);
@@ -73,8 +75,8 @@ if(channel==='live'){
  });
 }
 const catalog=JSON.parse(read('_data/versions_'+channel+'.json'));
-assert(catalog.messages.some(message=>message.version===version),'Aktive Versionsnachricht fehlt: '+version);
+assert(catalog.messages.some(message=>message.version===outputVersion),'Aktive Versionsnachricht fehlt: '+version);
 execFileSync(process.execPath,[resolve(target,'scripts/verify-release.mjs')],{
  stdio:'inherit',env:{...process.env,GITHUB_REPOSITORY:'wernher81/'+(channel==='test'?'projektfinanzen-test':'projektfinanzen')}
 });
-console.log(channel.toUpperCase()+' '+version+' → '+target);
+console.log(channel.toUpperCase()+' '+outputVersion+' → '+target);

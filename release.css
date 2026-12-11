@@ -203,23 +203,6 @@ body:has(#welcome:not([hidden])) > nav { display: none }
   outline-offset: 2px;
 }
 
-/* Unified transparent action controls; retain semantic danger/cancel styles. */
-:root[data-palette] #new .booking-extras>div>label,
-:root[data-palette] #new .booking-extras #splitToggle {
-  background: transparent !important;
-  color: var(--accent) !important;
-  border: 1px solid transparent !important;
-  box-shadow: none !important;
-}
-:root[data-palette] #new .booking-extras label:has(#recActive:checked),
-:root[data-palette] #new .booking-extras #splitPanel:has(#splitRows:not([hidden])) #splitToggle {
-  border-color: var(--accent) !important;
-  outline: none;
-}
-:root[data-palette] #new .booking-extras label:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
 :root[data-palette] #new .booking-extras label:has(input:disabled),
 :root[data-palette] button:disabled {
   color: var(--muted) !important;
@@ -266,18 +249,12 @@ dialog .pf-dialog-actions { gap: var(--pf-space-xs); }
 .page .settings-card { padding: var(--pf-space-sm); margin-block: var(--pf-space-md); }
 #new .booking-extras { gap: var(--pf-space-xs); }
 #new .booking-extras > div { display: contents; }
-#new .booking-extras #splitToggle { grid-column: 1; grid-row: 1; }
-#new .booking-extras label:has(#recActive) { grid-column: 2; grid-row: 1; }
-#new .booking-extras label:has(#ocrFile) { grid-column: 3; grid-row: 1; }
-#new .booking-extras label:has(#receipt) { grid-column: 4; grid-row: 1; }
 #new .booking-extras :is(#splitRows,#recFields):not([hidden]) {
   grid-column: 1 / -1;
   padding-top: var(--pf-space-sm);
   border-top: 1px solid var(--line);
   margin-top: var(--pf-space-xs);
 }
-#new .booking-extras #splitRows:not([hidden]) { grid-row: 2; }
-#new .booking-extras #recFields:not([hidden]) { grid-row: 3; }
 #new .booking-extras #recFields:not([hidden])::before {
   content: "Serienbuchung";
   display: block;
@@ -289,14 +266,6 @@ dialog .pf-dialog-actions { gap: var(--pf-space-xs); }
 #new .booking-extras :is(#ocrStatus,#receiptstatus):empty { display: none; }
 #new .booking-extras #removeReceipt:not([hidden]) { grid-column: 1 / -1; }
 #new .booking-actions { margin-top: var(--pf-space-md); }
-#new .booking-extras label:has(#recActive:checked):not(:focus-within) { outline: none; }
-@media (max-width: 390px) {
-  #new .booking-extras label:has(#ocrFile) { grid-column: 1; grid-row: 2; }
-  #new .booking-extras label:has(#receipt) { grid-column: 2; grid-row: 2; }
-  #new .booking-extras #splitRows:not([hidden]) { grid-row: 3; }
-  #new .booking-extras #recFields:not([hidden]) { grid-row: 4; }
-}
-
 /* Brand: contrast-aware wordmark, no separate background. */
 h1 .pf-brand-icon,h1 .pf-brand-word{background:transparent;color:var(--pf-brand-ink);padding:0} h1 .pf-brand-word strong{color:var(--pf-brand-fin)} :root[data-theme=dark] h1 .pf-brand-word strong{color:#92f51a} h1 .pf-brand-icon{color:#92f51a} :root[data-palette] button:is(.action-menu-trigger,.tree-menu,.tree-toggle,.split-branch) svg,:root[data-palette] .entry-receipt-slot button svg{fill:none;stroke:currentColor;stroke-width:1.6}
 
@@ -309,7 +278,6 @@ h1 .pf-brand-icon,h1 .pf-brand-word{background:transparent;color:var(--pf-brand-
 #moreMenu .moreTiles button{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:6px;min-height:76px;margin:0;white-space:normal;overflow-wrap:anywhere;font-size:.9em}
 #moreMenu svg{width:22px;height:22px;flex:none}
 #moreMenu .moreGroup{border:1px solid var(--line);border-radius:12px;padding:0 10px;min-width:0}
-#moreMenu .moreGroup[open]{border-color:var(--accent)}
 #moreMenu .moreGroup summary{display:flex;align-items:center;gap:8px;min-height:54px;cursor:pointer;list-style:none;font-weight:600;flex-wrap:wrap}
 #moreMenu .moreGroup summary::-webkit-details-marker{display:none}
 #moreMenu .moreGroup summary svg{color:var(--accent)}
@@ -371,20 +339,6 @@ h1 .pf-brand-icon,h1 .pf-brand-word{background:transparent;color:var(--pf-brand-
 :root[data-palette] #moreMenu .moreQuickHead button{position:relative;isolation:isolate;border:0!important;background:transparent!important;min-height:44px;padding:4px 10px;font-size:.72em;box-shadow:none}
 #moreMenu .moreQuickHead button::before{content:'';position:absolute;inset:7px 0;border:1px solid var(--accent);border-radius:8px;pointer-events:none;z-index:-1}
 #moreMenu .moreGroup>summary::after{width:5px;height:5px;border-width:2px}
-
-/* Three booking actions, preserving both receipt workflows. */
-#new .booking-extras{grid-template-columns:repeat(3,minmax(0,1fr))}
-#new .booking-extras #receiptMenuOpen{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;width:100%;margin:0;padding:8px 2px;font-size:inherit}
-:root[data-palette] #new .booking-extras #receiptMenuOpen{background:transparent!important;color:var(--accent)!important;border:1px solid transparent!important;box-shadow:none!important}
-#new #receiptMenuOpen svg{width:24px;height:24px}
-#new .booking-extras :is(#ocrFile,#receipt)[hidden]{display:none!important}
-#new .booking-extras #splitRows:not([hidden]){grid-row:2}
-#new .booking-extras #recFields:not([hidden]){grid-row:3}
-#receiptChoice .pf-dialog-actions{display:grid;gap:8px}
-
-/* Booking action order: receipt, recurrence, split. */
-#new .booking-extras #receiptMenuOpen{grid-column:1;grid-row:1}
-#new .booking-extras #splitToggle{grid-column:3;grid-row:1}
 
 #privacyCard details{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0} #privacyCard summary{cursor:pointer;font-weight:600} #privacyCard p{line-height:1.5} #welcomePrivacy{white-space:normal;overflow-wrap:anywhere}
 
@@ -450,3 +404,535 @@ body:not([data-storage-pending]) #storageStatus,
 body[data-storage-pending] :is(.page,nav,#demoBanner) { display: none !important }
 #storageRecovery { display: flex; flex-wrap: wrap; gap: .5rem }
 #storageStatus p { overflow-wrap: anywhere }
+
+h1 .pf-brand-icon, h1 .pf-brand-word strong { color: #92f51a }
+#internalBackupList .settings-card,
+#documentRows .project-card,
+#deadlineRows section { overflow-wrap: anywhere }
+#documentRows .row, #deadlineRows .row { flex-wrap: wrap }
+#companyDialog .row { flex-wrap: wrap; gap: .5rem }
+#internalBackupStatus, #internalBackupError { overflow-wrap: anywhere }
+
+#new .booking-extras {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-rows: repeat(2, minmax(56px,4em));
+}
+#new .booking-extras #receiptMenuOpen {grid-column:1;grid-row:1}
+#new .booking-extras label:has(#recActive) { position:relative;grid-column:2;grid-row:1 }
+#new .booking-extras #splitToggle {grid-column:3;grid-row:1}
+#bookingWarranty { grid-column:1; grid-row:2 }
+#bookingDeposit { grid-column:2; grid-row:2 }
+:root[data-palette] #new .booking-extras :is(#receiptMenuOpen,#splitToggle,#bookingWarranty,#bookingDeposit,label:has(#recActive)) {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:0;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  font-size:calc(13px * var(--font-scale,1));
+  margin:0;
+  padding:4px 2px;
+  background:transparent!important;
+  color:var(--accent)!important;
+  border:0!important;
+  box-shadow:none!important;
+  line-height:1.15;
+  text-align:center;
+}
+#new .booking-extras > :is(button,label) svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; }
+#new .booking-extras :is(#bookingWarranty,#bookingDeposit)[data-active="true"] span,
+#new .booking-extras label:has(#recActive:checked) span,
+#new .booking-extras:has(#splitRows:not([hidden])) #splitToggle span {
+  text-decoration:underline;
+  text-underline-offset:.18em;
+}
+#new .booking-extras #splitRows:not([hidden]) {grid-row:3}
+#new .booking-extras #recFields:not([hidden]) {grid-row:4}
+#new .booking-extras .receipt-line > :is(small,#removeReceipt):not([hidden]) {grid-column:1/-1}
+.pf-more-return:not([hidden]) {display:block; margin-block:var(--pf-space-xs);}
+.budget-dialog .pf-dialog-actions {display:flex;flex-wrap:wrap;margin-top:var(--pf-space-sm);}
+.pf-more-return:not([hidden]) {margin-block-end:18px;}
+.pf-more-return + h2 {margin-block-start:0;}
+#moreBack:not([hidden]) {margin-block-end:5px;}
+#moreBack:not([hidden]) ~ .settings-card:not([hidden]) {margin-block-start:0;}
+
+:root {
+  --pf-control-height:44px;
+  --pf-modal-radius:18px;
+  --pf-modal-padding:clamp(12px,4vw,20px);
+}
+dialog.pf-modal {
+  box-sizing:border-box;
+  width:min(92vw,480px)!important;
+  max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom)))!important;
+  padding:var(--pf-modal-padding)!important;
+  border:1px solid var(--line)!important;
+  border-radius:var(--pf-modal-radius)!important;
+  background:var(--surface);
+  color:var(--ink);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+dialog.pf-modal :is(h2,h3) {overflow-wrap:anywhere}
+dialog.pf-modal :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea) {
+  box-sizing:border-box;
+  min-height:var(--pf-control-height);
+  width:100%;
+}
+dialog.pf-modal textarea {min-height:5em;resize:vertical}
+dialog.pf-modal label:has(> input:is([type=checkbox],[type=radio])) input {
+  width:auto;
+  margin-inline:0 .4em;
+}
+dialog.pf-modal :is(.pf-dialog-actions,.booking-actions) {
+  display:flex!important;
+  flex-direction:column;
+  align-items:stretch;
+  gap:var(--pf-space-xs)!important;
+}
+dialog.pf-modal :is(.pf-dialog-actions,.booking-actions) > button {
+  min-height:var(--pf-control-height);
+}
+dialog.pf-modal :is(.pf-dialog-actions,.booking-actions) > button:is(.pf-cancel,.cancel,#cancelProject) {
+  align-self:center;
+  width:auto;
+  min-width:8rem;
+}
+dialog.pf-modal.pf-form-dialog .pf-dialog-actions > button[type=submit] {order:-1}
+dialog.pf-modal:focus,
+dialog.pf-modal .pf-initial-focus:focus {outline:none;box-shadow:none}
+#dashboard .tree-card .tree-project {
+  border:0!important;
+  border-radius:var(--pf-space-xs);
+  box-shadow:none!important;
+}
+#dashboard .tree-card .tree-project:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:-3px;
+}
+.category-line.pf-company-line {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--pf-control-height);
+  gap:var(--pf-space-xs);
+  align-items:stretch;
+}
+.pf-company-line .category-picker {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:var(--pf-control-height);
+  overflow:hidden;
+  color:var(--accent);
+}
+.pf-company-line .category-picker select {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+}
+.pf-company-line .category-picker:has(select:focus-visible),
+#new .booking-extras label:has(#recActive:focus-visible) {
+  outline:2px solid var(--accent);
+  outline-offset:-2px;
+}
+#projectCreateDialog .booking-actions > button[type=submit] {order:-1}
+
+/* Shared compact form, filter and list components. */
+.pf-page-toolbar,
+#overview .projects-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--pf-space-xs);
+  margin-block:0 var(--pf-space-xs);
+}
+.pf-page-toolbar > h2,
+#overview .projects-toolbar > h2,
+.pf-page-toolbar > button,
+#overview .projects-toolbar > button {margin:0}
+.pf-page-toolbar > button,
+#overview .projects-toolbar > button {min-height:var(--pf-control-height)}
+.pf-filter-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--pf-space-xs);
+  align-items:end;
+}
+.pf-filter-pair > label {min-width:0;margin-block:0 var(--pf-space-xs)}
+.pf-filter-pair select {min-height:var(--pf-control-height);padding-inline-start:8px}
+.pf-filter-disclosure {
+  padding:0;
+  border:0;
+  border-block:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+  margin-block:var(--pf-space-xs);
+}
+.pf-filter-disclosure > summary {
+  display:flex;
+  align-items:center;
+  gap:var(--pf-space-xs);
+  min-height:var(--pf-control-height);
+  padding-inline:var(--pf-space-xs);
+  cursor:pointer;
+  list-style:none;
+}
+.pf-filter-disclosure > summary::-webkit-details-marker {display:none}
+.pf-filter-disclosure > summary::before {content:none!important}
+.pf-filter-disclosure > summary::after,
+#moreMenu .moreGroup > summary::after {
+  content:"";
+  inline-size:6px;
+  block-size:6px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+  flex:none;
+}
+.pf-filter-disclosure > summary::after {margin-inline-start:auto}
+.pf-filter-disclosure[open] > summary::after,
+#moreMenu .moreGroup[open] > summary::after {transform:rotate(225deg)}
+.pf-filter-count {
+  color:var(--accent);
+  font-size:.8em;
+  font-weight:normal;
+}
+.pf-filter-content {padding:0 var(--pf-space-xs) var(--pf-space-xs)}
+.pf-filter-content .filter-actions {margin-block:var(--pf-space-xs) 0}
+.pf-filter-content .filter-actions button {min-height:var(--pf-control-height)}
+.pf-search {display:block;position:relative}
+.pf-search > svg {
+  position:absolute;
+  inline-size:18px;
+  block-size:18px;
+  inset-inline-start:var(--pf-space-sm);
+  inset-block-start:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  pointer-events:none;
+}
+.pf-search > input {
+  width:100%;
+  min-height:var(--pf-control-height);
+  padding-inline-start:calc(var(--pf-space-sm) + 26px);
+}
+#overview .pf-project-totals {
+  gap:var(--pf-space-xs);
+  margin-block:var(--pf-space-xs);
+}
+#overview .pf-project-totals > div {
+  padding:var(--pf-space-xs);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#new .pf-booking-fields {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  row-gap:var(--pf-space-xs);
+}
+#new .pf-booking-fields .wide {grid-column:1/-1}
+#new .pf-booking-fields :is(input:not([type=hidden]),select) {min-height:var(--pf-control-height)}
+#new .pf-booking-fields label {margin-block:0;min-width:0}
+#new .pf-booking-fields input[type=date] {width:100%;min-width:0}
+#new .booking-extras {margin-block:var(--pf-space-xs)}
+#new .booking-actions {margin-top:var(--pf-space-xs)}
+#bookings #entries .entry-line {
+  margin-block:0;
+  padding-block:var(--pf-space-xs);
+  border-block-end:1px solid var(--line);
+}
+#bookings #entries .entry-line .entry-info {min-width:0}
+#bookings #entries .entry-line :is(b,small) {overflow-wrap:anywhere}
+#moreMenu .moreGroup {
+  background:var(--surface);
+  border-color:var(--line);
+  padding-inline:var(--pf-space-sm);
+}
+#moreMenu .moreGroup[open] {border-color:var(--line)}
+:root[data-palette] #moreMenu .moreGroup > button {
+  min-height:var(--pf-control-height);
+  border:0!important;
+  border-top:1px solid var(--line)!important;
+  background:transparent!important;
+}
+#moreMenu .moreGroup > button .moreText {min-width:0;overflow-wrap:anywhere}
+#moreMenu .moreGroup > button svg {inline-size:20px;block-size:20px;fill:none;stroke-width:1.8}
+#settings .settings-card,
+#messagesPage .message-content {
+  line-height:1.45;
+}
+#settings .settings-card :is(h3,p) {overflow-wrap:anywhere}
+dialog.pf-modal label {overflow-wrap:anywhere}
+
+@media (max-width:390px) {
+  :root[data-font=xl] .pf-filter-pair {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:330px) {
+  :root[data-font=xl] #new .pf-booking-fields > :is(label:has(#amount),div:has(#cat)) {grid-column:1/-1}
+}
+
+/* Shared controls and presentation surfaces. */
+:root {
+  --pf-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%2326243b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  scroll-padding-block:max(8px,env(safe-area-inset-top)) calc(76px + env(safe-area-inset-bottom));
+}
+:root[data-theme=dark] {
+  --pf-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) {
+    --pf-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+body {padding-top:max(12px,env(safe-area-inset-top))}
+.page h2 {
+  overflow-wrap:anywhere;
+  min-inline-size:0;
+  line-height:1.2;
+}
+.page :is(input,select,textarea),dialog :is(input,select,textarea) {
+  min-inline-size:0;
+  max-inline-size:100%;
+  box-sizing:border-box;
+}
+:root[data-palette] select {
+  appearance:none;
+  background-image:var(--pf-chevron);
+  background-repeat:no-repeat;
+  background-position:right .55rem center;
+  background-size:16px;
+  padding-inline-end:1.75rem;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+:root[data-palette] .category-line {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--pf-control-height);
+  inline-size:100%;
+  gap:var(--pf-space-xs);
+}
+:root[data-palette] .category-line > input {width:100%;margin:0}
+:root[data-palette] .category-picker {
+  inline-size:var(--pf-control-height);
+  min-block-size:var(--pf-control-height);
+  background-image:var(--pf-chevron);
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:16px;
+}
+.category-picker > span {visibility:hidden}
+#new .booking-extras {grid-template-rows:repeat(2,minmax(52px,3.35em))}
+.pf-two,
+.pf-segments {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--pf-space-xs);
+  margin-block:var(--pf-space-xs);
+}
+.pf-two > :is(button,label),.pf-segments > button {min-width:0;margin:0}
+.pf-segments {grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf-two > button,.pf-segments > button {
+  min-block-size:var(--pf-control-height);
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.pf-segments > button[aria-pressed=true],
+.pf-palette-list > button[aria-pressed=true] {
+  font-weight:700;
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.pf-status-card,.pf-section {
+  background:var(--surface);
+  padding:var(--pf-space-sm);
+  border-radius:var(--pf-space-sm);
+  margin-block:var(--pf-space-xs);
+}
+.pf-status-card p,.pf-local-note {margin:var(--pf-space-xs) 0}
+.pf-section + .pf-section {border-top:1px solid var(--line)}
+#settings > .settings-card {
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  padding-inline:0;
+}
+#backupHealth[data-error=true] {color:var(--expense)}
+#backupSettingsDialog label {display:block}
+#backupExternal {margin-top:var(--pf-space-md);border-top:1px solid var(--line)}
+.pf-backup-row,.pf-document-row {
+  border-bottom:1px solid var(--line);
+  padding:var(--pf-space-xs);
+  overflow-wrap:anywhere;
+}
+.pf-document-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;
+  gap:4px var(--pf-space-xs);
+}
+.pf-document-row > p {grid-column:1;grid-row:2;margin:0}
+.pf-document-row > small,.pf-document-row > details {grid-column:1/-1}
+.pf-document-controls {grid-column:2;grid-row:1/3;display:flex}
+:root[data-palette] .pf-document-controls button {
+  display:grid;
+  place-items:center;
+  min-inline-size:var(--pf-control-height);
+  min-block-size:var(--pf-control-height);
+  border:0!important;
+  margin:0;
+  padding:0;
+}
+.pf-document-controls svg {
+  width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.pf-manager-list {max-height:42dvh;overflow:auto;overscroll-behavior:contain}
+.pf-manager-list > :is(button,.row) {
+  border-bottom:1px solid var(--line)!important;
+  border-top:0!important;
+  border-inline:0!important;
+  border-radius:0;
+  margin:0;
+  min-block-size:var(--pf-control-height);
+  text-align:start;
+  overflow-wrap:anywhere;
+}
+.pf-manager-list > button {display:block;width:100%}
+.pf-manager-list .row > span {min-width:0;cursor:pointer}
+#categoryDialog > .pf-cancel,#companyDialog > .pf-cancel,#backupSettingsClose {display:block;width:auto;margin:var(--pf-space-sm) auto 0}
+.pf-palette-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pf-space-xs)}
+.pf-palette-list > button {min-height:var(--pf-control-height);margin:0;overflow-wrap:anywhere}
+.pf-swatches {display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.pf-swatch {width:14px;height:14px;border:1px solid var(--line);border-radius:50%}
+#profileInitials {display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700}
+.page label:has(>input[type=checkbox]),dialog label:has(>input[type=checkbox]) {
+  display:flex;
+  align-items:center;
+  gap:var(--pf-space-xs);
+}
+.page label > input[type=file]::file-selector-button,dialog input[type=file]::file-selector-button {
+  background:transparent;color:var(--accent);border:1px solid var(--line);
+  border-radius:var(--pf-space-xs);min-height:var(--pf-control-height);
+}
+#reportTotals {gap:var(--pf-space-xs)}
+#reportTotals > div {min-width:0;overflow-wrap:anywhere}
+#themeChoices > button {display:grid;justify-items:center;gap:4px;padding-inline:4px}
+#themeChoices svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+#settings .pf-page-toolbar {margin-bottom:var(--pf-space-xs)}
+#backupExternal .backup-file {overflow-wrap:anywhere}
+
+/* Page chrome, compact forms and disclosures. */
+body {
+  padding-block-start:calc(env(safe-area-inset-top, 0px) + 8px);
+}
+body > h1:has(.pf-brand-icon) {
+  align-items:center;
+  margin-block:0 .45rem;
+  min-height:32px;
+}
+#demoBanner {
+  position:sticky;
+  inset-block-start:env(safe-area-inset-top, 0px);
+  padding:0 .5rem;
+  margin-block:0 .35rem;
+  gap:.25rem;
+  font-size:.8em;
+}
+#demoBanner > div {gap:.125rem}
+#demoBanner button {min-block-size:44px;padding-inline:.35rem}
+#new > h2 {margin-block:.15rem .35rem}
+#new .pf-booking-fields {gap:.3rem .5rem}
+#new .pf-booking-fields :is(input:not([type=hidden]),select) {margin-block:.15rem 0}
+#new .booking-extras {margin-block:.25rem;gap:.125rem .35rem;grid-template-rows:repeat(2,minmax(44px,2.7em))}
+#new .booking-extras button {min-block-size:44px;padding-block:.1rem;gap:.125rem}
+#new .booking-extras svg {width:20px;height:20px}
+#new #booking button[type=submit] {margin-block:.25rem 0}
+.page label:has(> input[type=checkbox]),dialog label:has(> input[type=checkbox]) {
+  display:flex;
+  align-items:baseline;
+  gap:.55em;
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+label > input[type=checkbox] {
+  flex:0 0 auto;
+  inline-size:1em !important;
+  block-size:1em;
+  margin:0;
+  vertical-align:middle;
+}
+:root[data-palette] dialog > .pf-dialog-close {
+  display:block;
+  inline-size:auto;
+  min-block-size:44px;
+  max-inline-size:100%;
+  margin:.6rem auto 0;
+  padding-inline:1rem;
+}
+.pf-report-group {
+  border-block-end:1px solid var(--line);
+  padding-block:.25rem;
+}
+.pf-report-group > summary {
+  display:flex;
+  align-items:center;
+  min-block-size:44px;
+  font-weight:650;
+  cursor:pointer;
+}
+.pf-report-group > div {padding-block-end:.5rem}
+#multiTools {
+  border-block:1px solid var(--line);
+  margin-block:.45rem;
+  padding-block:.3rem;
+}
+#multiCount,#unreadNoticeText {overflow-wrap:anywhere}
+#multiCount {margin-block:.2rem}
+#internalBackupStatus,#internalBackupError {white-space:pre-line}
+#backupExternal {padding-block-start:.25rem}
+#backupExternal > h3 {margin:.3rem 0}
+@media (max-width:480px) {
+  :root:not([data-font=large]):not([data-font=xl]) #new {margin-block-start:.25rem}
+  :root:not([data-font=large]):not([data-font=xl]) #new .pf-booking-fields {
+    padding:.3rem;
+    gap:.25rem .4rem;
+  }
+  :root:not([data-font=large]):not([data-font=xl]) #new .pf-booking-fields label {
+    font-size:.875rem;
+    line-height:1.15;
+  }
+  :root:not([data-font=large]):not([data-font=xl]) #new .booking-extras {
+    padding:.125rem .3rem;
+    grid-template-rows:repeat(2,minmax(44px,auto));
+  }
+  :root:not([data-font=large]):not([data-font=xl]) #new .booking-actions {
+    margin-block-start:.2rem;
+    padding-block:0;
+  }
+}
+@media (max-width:480px) {
+  :root:not([data-font=large]):not([data-font=xl]) #new #booking .booking-extras {
+    padding-block:.125rem;
+    grid-template-rows:repeat(2,minmax(44px,auto));
+  }
+  :root:not([data-font=large]):not([data-font=xl]) #new #booking .booking-extras > :is(button,label) {
+    padding-block:.125rem;
+    gap:.125rem;
+  }
+  :root:not([data-font=large]):not([data-font=xl]) #new #booking .booking-actions {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.25rem;
+  }
+  :root:not([data-font=large]):not([data-font=xl]) #new #booking .booking-actions > [type=submit] {
+    flex:1 1 11rem;
+    margin:0;
+  }
+}

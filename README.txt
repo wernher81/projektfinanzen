@@ -1,4 +1,4 @@
-TESTUMGEBUNG 0.6.7 – ausschließlich in projektfinanzen-test hochladen. Separate Datenbank ProjektFinanzen, separate Einstellungen und Cache pf-. Nur Testdaten verwenden. Nicht in LIVE übernehmen.
+TESTUMGEBUNG 0.6.7 – ausschließlich in projektfinanzen-test hochladen. Separate Datenbank ProjektFinanzen_TEST, separate Einstellungen und Cache pftest-. Nur Testdaten verwenden. Nicht in LIVE übernehmen.
 ProjektFinanzen 0.6.3
 Alle App-Dateien im bisherigen GitHub-Pages-Verzeichnis ersetzen. Vorher JSON-Backup exportieren. IndexedDB bleibt unverändert. Beim erstmaligen Wechsel von 0.3.1/0.3.2 kann es nötig sein, alle App-Fenster zu schließen, online erneut zu öffnen und nochmals neu zu starten, weil alte Versionen keinen Update-Dialog besitzen. Danach prüft die App beim Öffnen, bei Rückkehr in den Vordergrund und regelmäßig im Vordergrund auf Updates. Neue Versionen warten auf Bestätigung oder bis alle alten Fenster geschlossen sind. Vor Bestätigung Eingaben speichern. Offline-Test und Backup-Wiederherstellung auf iOS noch erforderlich.
 
@@ -40,31 +40,31 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
 
 0.6.7: Smaragd-Design, diagonales Muster, neue Navigation und Finanzkarten; keine Datenbankänderung.
 
-0.6.8: Emerald-Design, kompaktere Projektkarten, Buchungsformular, Buchungsliste und gruppierte Einstellungen. Datenbank unverändert.
+0.6.8 TEST: Emerald-Design, kompaktere Projektkarten, Buchungsformular, Buchungsliste und gruppierte Einstellungen. Datenbank unverändert.
 
-0.6.9: Vier Farbkonzepte, schlanke Menüaktionen, Chevron-Symbole.
+0.6.9 TEST: Vier Farbkonzepte, schlanke Menüaktionen, Chevron-Symbole.
 
-0.6.10: Chevron rechts innerhalb der Projektkarte; Update-Hinweis und Aktion direkt unter App-Aktualisierung.
+0.6.10 TEST: Chevron rechts innerhalb der Projektkarte; Update-Hinweis und Aktion direkt unter App-Aktualisierung.
 
-0.6.12: Integriertes Einstellungssymbol; Projektmenü per Tipp außerhalb schließen, ohne Schließen-Schaltfläche.
+0.6.12 TEST: Integriertes Einstellungssymbol; Projektmenü per Tipp außerhalb schließen, ohne Schließen-Schaltfläche.
 
-0.6.12: Projektmenü schließt bei Hintergrund-Tap über click bzw. touchend; kein Durchklicken.
+0.6.12 TEST: Projektmenü schließt bei Hintergrund-Tap über click bzw. touchend; kein Durchklicken.
 
-0.6.13: Einheitliche Projekt-, Buchungs- und Kategorieaktionsmenüs; Hintergrund-Tap; Regler-Symbole; Abstand der Gruppenpfeile. Eingabe- und Sicherheitsdialoge unverändert.
+0.6.13 TEST: Einheitliche Projekt-, Buchungs- und Kategorieaktionsmenüs; Hintergrund-Tap; Regler-Symbole; Abstand der Gruppenpfeile. Eingabe- und Sicherheitsdialoge unverändert.
 
-0.6.14: Abgestufte Projektkarten nach Hierarchieebene, passend zu allen Farbpaletten und Hell-/Dunkelmodus; kompakte Einrückung. Datenmodell unverändert.
+0.6.14 TEST: Abgestufte Projektkarten nach Hierarchieebene, passend zu allen Farbpaletten und Hell-/Dunkelmodus; kompakte Einrückung. Datenmodell unverändert.
 
-0.6.40: Kombinierbare Austauschfilter, Buchungsauswahl, optionale Belege und Teilen von Austauschdateien/Backups. Splittbuchungen bleiben vollständig.
+0.6.40 TEST: Kombinierbare Austauschfilter, Buchungsauswahl, optionale Belege und Teilen von Austauschdateien/Backups. Splittbuchungen bleiben vollständig.
 
-0.6.40: Gemeinsame Format- und Prüfsummenprüfung für Backups und Austauschdateien; Absender- und Empfängerversion in Importbestätigung. Ältere Format-1-Dateien bleiben lesbar.
+0.6.40 TEST: Gemeinsame Format- und Prüfsummenprüfung für Backups und Austauschdateien; Absender- und Empfängerversion in Importbestätigung. Ältere Format-1-Dateien bleiben lesbar.
 
-0.6.40: Austauschformat 2 mit Mindestversion 0.6.40, Format 1 weiterhin lesbar, Importkontrolle und Filterstatus.
+0.6.40 TEST: Austauschformat 2 mit Mindestversion 0.6.40, Format 1 weiterhin lesbar, Importkontrolle und Filterstatus.
 
-0.6.40: differenzierte Importfehler, Update-Navigation und Filterreset. Austauschformat 2 weiterhin ab 0.6.38.
+0.6.40 TEST: differenzierte Importfehler, Update-Navigation und Filterreset. Austauschformat 2 weiterhin ab 0.6.38.
 
-0.6.40: Benutzerprofil, Erstellungsdetails und auswählbare Austauschbuchungen mit Konfliktvergleich.
+0.6.40 TEST: Benutzerprofil, Erstellungsdetails und auswählbare Austauschbuchungen mit Konfliktvergleich.
 
-0.6.68
+0.6.68 TEST
 - Gemeinsame atomare Revision für Buchungen, Projekte, Serien und Importe.
   Bei einer Konfliktmeldung den aktuellen Stand prüfen und den Vorgang wiederholen.
 - PDF.js 4.10.38 sowie Tesseract.js 5.1.1 (Browser-Bundle und Worker) werden lokal ausgeliefert.
@@ -74,7 +74,7 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
   PBKDF2-SHA-256. Die Anwendung lädt ihn nicht. Backup- und Austauschformate bleiben
   unverändert. Eine Aktivierung setzt eine gesonderte Sicherheitsprüfung voraus.
 
-0.6.70 – Demomodus
+0.6.70 TEST – Demomodus
 - Der persönliche Bestand und der Demo-Bestand verwenden getrennte IndexedDB-Datenbanken.
 - Der URL-Parameter demo=1 wählt den Bestand pro Fenster. Der Modus bleibt nach
   Neuladen und nach Updates erhalten. Das Zurücksetzen betrifft nur Beispieldaten.
@@ -86,7 +86,7 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
   lokal ausgeliefert und vom Service Worker für Offline-OCR zwischengespeichert.
   Die Lizenzen liegen in vendor/tesseract/core und vendor/tesseract/lang.
 
-0.6.71 – Lokaler Freigabekandidat
+0.6.71 TEST – Lokaler Freigabekandidat
 - Centgenaue Summen und Budgetberechnungen auch oberhalb der sicheren Ganzzahlgrenze.
   Excel erhält sehr große Werte als exakten Dezimaltext für den Wiederimport.
 - Unveränderte Buchungszeilen und Projektkarten werden weiterverwendet.
@@ -95,19 +95,17 @@ Import: XLSX und CSV mit Kopfzeile, Spaltenzuordnung, Vorschau und Dublettenprü
   Scheitert ein Schreibauftrag beim Einreihen, wird die gesamte Transaktion abgebrochen.
 - IndexedDB-Datenbankversion, Backup- und Austauschformat bleiben unverändert.
 
-0.7.0 LIVE
-- Übernimmt den Funktionsstand 0.6.81 einschließlich lokalem OCR/PDF und Demomodus.
-- Die vorhandene Datenbank ProjektFinanzen wird unter demselben Namen aktualisiert.
-
-0.7.3 LIVE
-- Schutz für lokale Daten beim Update, lesender Export verfügbarer Sicherungspunkte.
-- Versionsnachrichten und Versionshistorie ausschließlich für LIVE.
-- ProjektFinanzen und ProjektFinanzen_DEMO behalten ihre Datenbanknamen.
-- Die klassische Datensicherung enthält Finanzdaten und Belege. Einstellungen
-  und Lesestatus bleiben im bisherigen Browser- oder PWA-Profil gespeichert.
-
-0.7.4 LIVE
-- Erzeugt aus dem geprüften gemeinsamen TEST-Commit 2c4e6c8.
-- Erstinstallation mit Neon, Standardschrift und Systemmodus.
-- Updatesuche nach Start und Wiederverbindung. Offene Eingaben bleiben geschützt.
-- Weitere Freigabeschritte stehen in ENTWICKLUNG-UND-VEROEFFENTLICHUNG.md.
+0.7.1 TEST – Versionsnachrichten
+- release.js legt App-Version und Kanal fest. Versionsanzeige und Cache-Key in
+  index.html und sw.js müssen dazu passen.
+- Für jede Veröffentlichung einen datierten Eintrag mit ID, Version, Titel,
+  Typ und Inhalt im Katalog des jeweiligen Kanals ergänzen.
+- Die Nachrichtenkataloge liegen in _data/versions_test.json und
+  _data/versions_live.json. GitHub Pages erzeugt daraus die öffentlichen JSON-Dateien.
+- Der Pages-Build prüft die Nachricht des aktiven Kanals, die sichtbare Version
+  und den Offline-Cache. Bei Abweichungen bricht er ab. Lokal prüft
+  node scripts/verify-release.mjs zusätzlich die vollständigen Nachrichtenkataloge.
+  Ein optionales Zielverzeichnis erzeugt die JSON-Dateien für einen lokalen HTTP-Test.
+- Der LIVE-Katalog enthält ausschließlich bestätigte LIVE-Veröffentlichungen.
+  Für eine spätere LIVE-Übernahme release.js, Versionsanzeige und den LIVE-Cache
+  auf den LIVE-Stand setzen und künftige LIVE-Notizen nur dort ergänzen.
